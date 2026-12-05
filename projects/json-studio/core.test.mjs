@@ -1,0 +1,14 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {transform,compare} from './core.mjs';
+test('format',()=>assert.equal(transform('{"x":1}'),'{\n  "x": 1\n}'));
+test('minify',()=>assert.equal(transform(' [ 1, 2 ] ','minify'),'[1,2]'));
+test('invalid',()=>assert.throws(()=>transform('{'),SyntaxError));
+test('primitive',()=>assert.equal(transform('null'),'null'));
+test('order independent objects',()=>assert.deepEqual(compare('{"a":1,"b":2}','{"b":2,"a":1}').changes,[]));
+test('added removed changed',()=>assert.deepEqual(compare('{"a":1,"b":2}','{"a":3,"c":4}').changes.map(x=>[x.path,x.kind]),[['/a','changed'],['/b','removed'],['/c','added']]));
+test('pointer escaping',()=>assert.equal(compare('{"a/b~":1}','{"a/b~":2}').changes[0].path,'/a~1b~0'));
+test('array',()=>assert.equal(compare('[1]','[1,2]').changes[0].path,'/1'));
+test('type change',()=>assert.equal(compare('[]','{}').changes[0].path,''));
+test('limit',()=>assert.equal(compare('[1,2]','[3,4]',1).truncated,true));
+test('own properties only',()=>assert.equal(compare('{}','{"__proto__":1}').changes[0].kind,'added'));
