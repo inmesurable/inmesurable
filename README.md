@@ -23,8 +23,13 @@ Founder of **GUILD PVP** and creator of **Le Videur**.
 
 ## 03 / Featured projects
 
+[![JSON Studio](https://img.shields.io/badge/JSON_STUDIO-Open_source_tool-7950b8?style=for-the-badge&logo=json&logoColor=white)](./projects/json-studio)
+
+**JSON Studio** — local-first JSON formatter, validator, minifier and structural diff. No dependencies or data uploads. Includes automated tests and installation instructions.
+
 | Project | Description |
 | :--- | :--- |
+| [**JSON Studio**](./projects/json-studio) | Browser-based JSON developer toolkit. |
 | **GUILD PVP** | French FiveM PvP server — founder & developer. |
 | **Le Videur** | Advanced Discord moderation & security bot. |
 | [**Astra Studio**](https://github.com/inmesurable/Astra-Studio) | Web development project. |
