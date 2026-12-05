@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./banner.svg" width="100%" alt="inmesurable — GOAT & Full-Stack Developer" />
+<img src="./banner.svg?v=2" width="100%" alt="inmesurable — GOAT & Full-Stack Developer" />
 
 [![Portfolio](https://img.shields.io/badge/PORTFOLIO-241238?style=for-the-badge&logo=firefoxbrowser&logoColor=C4B5FD)](https://uhq.wtf/inmesurable)
 ![Profile views](https://komarev.com/ghpvc/?username=inmesurable&style=for-the-badge&color=7950b8&label=PROFILE+VIEWS)
